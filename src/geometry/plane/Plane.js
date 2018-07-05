@@ -6,11 +6,12 @@ import fragmentShader from './shaders/plane.frag'
 import vertexShader from './shaders/plane.vert'
 
 export default class Plane {
-  constructor () {
+  constructor (planeOffsetMultiplier) {
     this.normalMap = new THREE.TextureLoader().load('assets/images/textures/normalMap.jpg')
     this.bumpMap = new THREE.TextureLoader().load('assets/images/textures/bumpMap.jpg')
     this.roughnessMap = new THREE.TextureLoader().load('assets/images/textures/roughnessMap.jpg')
     this.planeSize = 500
+    this.planeOffsetMultiplier = planeOffsetMultiplier
 
     this.cubeMap = new THREE.CubeTextureLoader()
       .setPath('assets/images/textures/cubemaps/playa-full/')
@@ -29,8 +30,9 @@ export default class Plane {
       emissive: 0x000000,
       metalness: 1.0,
       roughness: 0.2,
-      // transparent: true,
-      // side: THREE.DoubleSide,
+      opacity: 0.9,
+      transparent: true,
+      side: THREE.DoubleSide,
       envMap: this.cubeMap,
       // bumpMap: this.bumpMap,
       // bumpScale: 0.2
@@ -64,7 +66,8 @@ export default class Plane {
     let chord = this.planeSize
 
     // set up base geometry
-    let planeGeo = new THREE.BoxGeometry(this.planeSize, this.planeSize, 15, 3, 3, 3)
+    let planeGeo = new THREE.BoxGeometry(this.planeSize, this.planeSize, 8, 10, 10, 10)
+
     let planeBufferGeo = new THREE.BufferGeometry().fromGeometry(planeGeo)
 
     this.geometry = new THREE.InstancedBufferGeometry().copy(planeBufferGeo)
@@ -74,7 +77,7 @@ export default class Plane {
     for (const hash in blockGeoData) {
       if (blockGeoData.hasOwnProperty(hash)) {
         if (typeof this.theta === 'undefined') {
-          let offset = this.planeSize
+          let offset = this.planeSize * this.planeOffsetMultiplier
           let chord = this.planeSize + offset
           this.theta = chord / awayStep
         }
@@ -92,7 +95,7 @@ export default class Plane {
         let xOffset = center.x + Math.cos(around) * away
         let yOffset = center.y + Math.sin(around) * away
 
-        let angle = -this.theta + (Math.PI / 2)
+        let angle = -this.theta + (Math.PI / 2) + 0.015
 
         // to a first approximation, the points are on a circle
         // so the angle between them is chord/radius
