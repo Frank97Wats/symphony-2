@@ -35,6 +35,7 @@ varying vec3 vOffset;
 varying float vTxValue;
 
 varying float vTopVertex;
+varying float vBottomVertex;
 varying float vCenterTopVertex;
 
 #ifndef STANDARD
@@ -125,14 +126,17 @@ void main() {
 	//float edgeAmount = pow(clamp( (1.0 - d), 0.0, 1.0), 6.0) * 0.25 * clamp(vOffset.z * 0.15, 0.0,  1.0);
 	//float edgeAmount = pow(clamp( (1.0 - d), 0.0, 1.0), 6.0) * 0.15 * clamp(vOffset.z * 0.1, 0.0,  1.0);
 	float edgeAmount = pow(clamp( (1.0 - d), 0.0, 1.0), 6.0) * 0.07;
-	
+
 	//float noiseAmount = noise(vec4(vTransformed.xyz * 0.03, uTime * 0.005)) * noise(vec4(vTransformed.xyz * 0.005, uTime * 0.005)) * 0.25;
 	float noiseAmount = noise(vec4(vTransformed.xyz * 0.03, uTime * 0.005)) * 0.15;
 
 	//float edgeNoise = edgeAmount + noiseAmount;
-
 	outgoingLight += edgeAmount;
 	outgoingLight += noiseAmount;
+
+	/*float bottomEdge = ((vBottomVertex / (vTransformed.z * 10.0)) * 0.1);
+
+	outgoingLight -= clamp(bottomEdge, 0.0, 0.3);*/
 
 	outgoingLight.b += 0.2;
 	outgoingLight.g += 0.1;
@@ -140,7 +144,7 @@ void main() {
 	float aspect = vUv.x / vUv.y;
 
 	//vec2 st = vec2(vUv.x, vUv.y) * 25.0;
-	vec2 st = vec2(vUv.x * 25.0, vTransformed.z);
+	vec2 st = vec2(vUv.x * 25.0, vTransformed.y);
     vec2 ipos = floor(st);  // integer
     vec2 fpos = fract(st);  // fraction
 
@@ -177,8 +181,8 @@ void main() {
 
 	outgoingLight *= 0.9;
 	
-	gl_FragColor = vec4( outgoingLight, diffuseColor.a * clamp(noiseAmount + 0.9, 0.0, 1.0) );
-	//gl_FragColor = vec4( outgoingLight, diffuseColor.a);
+	// gl_FragColor = vec4( outgoingLight, diffuseColor.a * clamp(noiseAmount + 0.9, 0.0, 1.0) );
+	gl_FragColor = vec4( outgoingLight, diffuseColor.a);
 
 	#include <tonemapping_fragment>
 	#include <encodings_fragment>

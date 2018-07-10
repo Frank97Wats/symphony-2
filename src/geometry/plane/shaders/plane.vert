@@ -70,11 +70,12 @@ void main() {
     //transformed.z += offset.z * 0.5;
 	transformed.xyz = applyQuaternionToVector( quaternion, transformed.xyz );
 
-    transformed.xy += planeOffset.xy;
+    transformed.xz += planeOffset.xy;
 
-	float scaledHeight = blockHeight * 50.0;
+	//float scaledHeight = blockHeight * 50.0;
 	//transformed.z += scaledHeight;
-	transformed.z -= 5.0;
+
+	//transformed.y -= 8.3;
 
 	//transformed = (vec4(transformed.xyz, 0.0) * rotationMatrix( vec3(planeOffset.xy, scaledHeight), 0.1 )  ).xyz;
 
