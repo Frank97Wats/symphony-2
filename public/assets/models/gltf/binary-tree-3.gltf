@@ -2,10 +2,10 @@
     "accessors" : [
         {
             "bufferView" : 0,
-            "componentType" : 5123,
-            "count" : 3048,
+            "componentType" : 5121,
+            "count" : 168,
             "max" : [
-                2551
+                151
             ],
             "min" : [
                 0
@@ -15,39 +15,39 @@
         {
             "bufferView" : 1,
             "componentType" : 5126,
-            "count" : 2552,
+            "count" : 152,
             "max" : [
-                0.9128559231758118,
-                2.479381799697876,
-                1.244720697402954
+                86.88919830322266,
+                296.9483642578125,
+                38.03982162475586
             ],
             "min" : [
-                -0.9128559231758118,
+                -86.88919830322266,
                 0.0,
-                -1.2410292625427246
+                -39.4889030456543
             ],
             "type" : "VEC3"
         },
         {
             "bufferView" : 2,
             "componentType" : 5126,
-            "count" : 2552,
+            "count" : 152,
             "max" : [
-                0.984190046787262,
-                0.9343060851097107,
-                0.9999591112136841
+                0.8888665437698364,
+                0.7500021457672119,
+                0.999748945236206
             ],
             "min" : [
-                -0.984190046787262,
+                -0.8888665437698364,
                 -1.0,
-                -0.9819262027740479
+                -0.7149475812911987
             ],
             "type" : "VEC3"
         },
         {
             "bufferView" : 3,
             "componentType" : 5126,
-            "count" : 2552,
+            "count" : 152,
             "max" : [
                 1.0,
                 1.0
@@ -66,38 +66,38 @@
     "bufferViews" : [
         {
             "buffer" : 0,
-            "byteLength" : 6096,
+            "byteLength" : 168,
             "byteOffset" : 0,
             "target" : 34963
         },
         {
             "buffer" : 0,
-            "byteLength" : 30624,
-            "byteOffset" : 6096,
+            "byteLength" : 1824,
+            "byteOffset" : 168,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 30624,
-            "byteOffset" : 36720,
+            "byteLength" : 1824,
+            "byteOffset" : 1992,
             "target" : 34962
         },
         {
             "buffer" : 0,
-            "byteLength" : 20416,
-            "byteOffset" : 67344,
+            "byteLength" : 1216,
+            "byteOffset" : 3816,
             "target" : 34962
         }
     ],
     "buffers" : [
         {
-            "byteLength" : 87760,
-            "uri" : "binary-tree.bin"
+            "byteLength" : 5032,
+            "uri" : "binary-tree-3.bin"
         }
     ],
     "meshes" : [
         {
-            "name" : "binary-tree-simple",
+            "name" : "binary-tree-3",
             "primitives" : [
                 {
                     "attributes" : {
@@ -113,18 +113,7 @@
     "nodes" : [
         {
             "mesh" : 0,
-            "name" : "binary-tree-simple",
-            "rotation" : [
-                0.7071068286895752,
-                0.0,
-                0.0,
-                0.7071067094802856
-            ],
-            "scale" : [
-                150.0,
-                150.0,
-                150.0
-            ]
+            "name" : "binary-tree-3"
         }
     ],
     "scene" : 0,
