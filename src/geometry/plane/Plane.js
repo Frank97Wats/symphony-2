@@ -36,14 +36,14 @@ export default class Plane extends Base {
       flatShading: true,
       color: 0xffffff,
       emissive: 0x000000,
-      metalness: 0.7,
-      roughness: 0.2,
-      opacity: 0.7,
+      metalness: 0.9,
+      roughness: 0.1,
+      opacity: 0.6,
       transparent: true,
-      side: THREE.DoubleSide,
-      envMap: this.cubeMap,
-      normalMap: this.normalMap,
-      normalScale: new THREE.Vector2(0.009, 0.009)
+      side: THREE.FrontSide,
+      envMap: this.cubeMap
+      // normalMap: this.normalMap,
+      // normalScale: new THREE.Vector2(0.009, 0.009)
       // fog: false
     })
   }
@@ -53,12 +53,12 @@ export default class Plane extends Base {
     this.quatArray = new Float32Array(this.instanceTotal * 4)
 
     // set up base geometry
-    let planeGeo = new THREE.BoxGeometry(this.planeSize + 10, this.planeSize + 10, 4, 1, 1, 1)
+    let planeGeo = new THREE.BoxGeometry(this.planeSize + 10, this.planeSize + 10, 1, 1, 1, 1)
     let planeBufferGeo = new THREE.BufferGeometry().fromGeometry(planeGeo)
     this.geometry = new THREE.InstancedBufferGeometry().copy(planeBufferGeo)
     this.geometry.rotateX(Math.PI / 2)
     this.geometry.rotateY(Math.PI / 2)
-    this.geometry.translate(0, -2, 0)
+    this.geometry.translate(0, -0.5, 0)
 
     let blockPosition = blockGeoData.blockData.pos
 

@@ -3,8 +3,6 @@ varying vec3 vRefract[3];
 //varying float vReflectionFactor;
 varying vec3 worldNormal;
 
-varying vec3 vWorldPosition;
-
 #define PHYSICAL
 
 uniform vec3 diffuse;

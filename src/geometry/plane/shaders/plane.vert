@@ -76,8 +76,6 @@ void main() {
 
 	#include <worldpos_vertex>
 
-	vWorldPosition = worldPosition.xyz;
-
 	#include <shadowmap_vertex>
 	#include <fog_vertex>
 
