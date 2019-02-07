@@ -25,12 +25,21 @@ export default class BlockHeightHelper {
     for (let i = 0; i < block.tx.length; i++) {
       const tx = block.tx[i]
 
-      let out = []
+      let spentCount = 0
+      let outputCount = 0
       tx.out.forEach((output) => {
-        out.push({
-          spent: output.spent ? 1 : 0
-        })
+        if (output.spent === true) {
+          spentCount++
+        }
+        outputCount++
       })
+
+      let spentRatio = 1
+      if (spentCount !== 0) {
+        spentRatio = spentCount / outputCount
+      } else {
+        spentRatio = 0.0
+      }
 
       if (typeof tx.value === 'undefined') {
         tx.value = 0
@@ -40,7 +49,8 @@ export default class BlockHeightHelper {
         hash: tx.hash,
         time: tx.time,
         value: tx.value,
-        out: out
+        spentRatio: spentRatio,
+        outputCount: outputCount
       })
 
       outputTotal += tx.value
